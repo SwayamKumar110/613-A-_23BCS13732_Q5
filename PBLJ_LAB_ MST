@@ -1,0 +1,64 @@
+import java.util.Scanner;
+class LibraryItem {
+    int itemId;
+    int titleCode;
+    boolean available;
+    LibraryItem(int itemId, int titleCode, boolean available) {
+        this.itemId = itemId;
+        this.titleCode = titleCode;
+        this.available = available;
+    }
+}
+class Book extends LibraryItem {
+    Book(int itemId, int titleCode, boolean available) {
+        super(itemId, titleCode, available);
+    }
+    void checkOut() {
+        if (available) {
+            available = false;
+            System.out.println("book checked out successdully");
+        }
+        else {
+            System.out.println("already checked out");
+        }
+    }
+    void returnBook() {
+        if (!available) {
+            available = true;
+            System.out.println("book returnned ");
+        } else {
+            System.out.println("already available");
+        }
+    }
+    void display() {
+        System.out.println("book id:- " + itemId);
+        System.out.println("title code:- " + titleCode);
+        System.out.println("available:- " + available);
+    }
+}
+public class Library {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int id = sc.nextInt();
+        int titleCode = sc.nextInt();
+        int availInt = sc.nextInt(); 
+        boolean available = (availInt == 1);
+        Book book = new Book(id, titleCode, available);
+        while (sc.hasNextInt()) {
+            int op = sc.nextInt();
+            switch (op) {
+                case 1:
+                    book.checkOut();
+                    break;
+                case 2:
+                    book.returnBook();
+                    break;
+                case 3:
+                    book.display();
+                    break;
+                default:
+                    System.out.println("error");
+            }
+        }
+    }
+}
